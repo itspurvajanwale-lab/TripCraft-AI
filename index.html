@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripCraft AI – Smart Trip Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <a href="#home" class="logo">✈️ TripCraft <b>AI</b></a>
+  <div class="links"><a href="#planner">Planner</a><a href="#saved">Saved Trips</a>
+    <button id="themeBtn" aria-label="Toggle theme">🌙</button></div>
+</nav>
+
+<header id="home" class="hero">
+  <div class="hero-in">
+    <h1>Plan your perfect Indian getaway in seconds</h1>
+    <p>Tell us your budget, style and interests. Get an instant day-wise itinerary with costs.</p>
+    <a href="#planner" class="btn">Start Planning →</a>
+    <div class="dests" id="destCards"></div>
+  </div>
+</header>
+
+<main>
+<section id="planner" class="wrap">
+  <h2>🧭 Create Your Trip</h2>
+  <form id="form" novalidate class="card grid">
+    <label>Destination<select id="dest"></select></label>
+    <label>Starting city<input id="city" placeholder="e.g. Pune" maxlength="40"></label>
+    <label>Start date<input id="date" type="date"></label>
+    <label>Number of days (1–14)<input id="days" type="number" min="1" max="14" value="3"></label>
+    <label>Total budget (₹)<input id="budget" type="number" min="1000" step="500" value="25000"></label>
+    <label>Travellers (1–20)<input id="pax" type="number" min="1" max="20" value="2"></label>
+    <label>Travel type<select id="type"><option value="solo">Solo</option><option value="couple" selected>Couple</option><option value="family">Family</option><option value="friends">Friends</option></select></label>
+    <label>Travel style<select id="style"><option value="budget">Budget</option><option value="comfort" selected>Comfort</option><option value="luxury">Luxury</option></select></label>
+    <fieldset class="full"><legend>Interests</legend>
+      <label class="chip"><input type="checkbox" name="int" value="nature">🌿 Nature</label>
+      <label class="chip"><input type="checkbox" name="int" value="culture">🏛️ Culture</label>
+      <label class="chip"><input type="checkbox" name="int" value="food">🍛 Food</label>
+      <label class="chip"><input type="checkbox" name="int" value="adventure">🧗 Adventure</label>
+      <label class="chip"><input type="checkbox" name="int" value="relax">🧘 Relaxation</label>
+      <label class="chip"><input type="checkbox" name="int" value="shopping">🛍️ Shopping</label>
+    </fieldset>
+    <div id="errs" class="errs full" role="alert"></div>
+    <button class="btn full" type="submit">✨ Generate Itinerary</button>
+  </form>
+</section>
+
+<section id="result" class="wrap" hidden>
+  <div id="out"></div>
+  <div class="actions">
+    <button class="btn" id="saveBtn">💾 Save Trip</button>
+    <button class="btn alt" id="printBtn">🖨️ Print / PDF</button>
+    <button class="btn alt" id="shareBtn">🔗 Share</button>
+  </div>
+</section>
+
+<section id="saved" class="wrap">
+  <h2>📁 Saved Trips</h2>
+  <div id="savedList" class="saved"></div>
+</section>
+</main>
+<footer>TripCraft AI · College project · All costs are estimates, not live prices.</footer>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
